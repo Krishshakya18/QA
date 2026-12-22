@@ -25,9 +25,9 @@ exports.ContactPage = class ContactPage {
         this.savedState = '//span[@id="stateprovince"]';
         this.savedPostal = '//span[@id="postalCode"]';
         this.savedCountry = '//span[@id="country"]';
-        this.viewCreatedContact = (firstName, lastName) =>`//td[contains(text(),"${firstName} ${lastName}")]`;
-        this.editContact = '//button[@id="edit-Contact"]';
-        this.deleteContact = '//button[@id="delete-Contact"]';
+        this.viewCreatedContact ='//th[contains(text(),"Name")]//following::td[1]';
+        this.editContact = '//button[@id="edit-contact"]';
+        this.deleteContactButton = '//button[@id="delete"]';
     }
 
     async contactAdd(firstname, lastname, dateOfBirth, email, phone, address, city, state, postal, country) {
@@ -69,10 +69,14 @@ exports.ContactPage = class ContactPage {
         await expect(countryValidation).toHaveText(country);
     }
 
-    async viewContact(firstName, lastName) {
-    await this.page.locator(
-        this.viewCreatedContact(firstName, lastName)
-    ).click();
+
+async viewContact(firstName, lastName) {
+    const contact = this.page.locator(
+        `//td[contains(text(),"${firstName} ${lastName}")]`
+    );
+
+    await expect(contact).toBeVisible();
+    await contact.click();
 }
     
 
@@ -93,7 +97,7 @@ exports.ContactPage = class ContactPage {
             await dialog.accept();//use dialog.dismiss()if you want to cancel instead
             
         });
-        await this.page.locator(this.deleteContact).click();
+        await this.page.locator(this.deleteContactButton).click();
     
     }
 }

@@ -24,7 +24,7 @@ test.describe('Contact Tests', () => {
             await deleteEntity(accessToken, `/contacts/${id}`, {request});
             await validateEntity(accessToken, `/contacts/${id}`,'404', {request});
     });
-        test('Contact Edit test', async ({page , request}) => {
+        test.only('Contact Edit test', async ({page , request}) => {
             const data = {
                 "firstName": "John",
                 "lastName": "Doe",
@@ -39,13 +39,13 @@ test.describe('Contact Tests', () => {
             const contact = new ContactPage(page);
             accessToken = await authenticateUser(loginData.validUser.username, loginData.validUser.password, {request});
             await createEntity(data, accessToken, '/contacts',{request});
-            page.reload();
-            await contact.viewContact();
-            await contact.editContact(contactTestData.contactEdit.firstName);
+            await page.reload();
+            await contact.viewContact(data.firstName, data.lastName);
+            await contact.contactEdit(contactTestData.contactEdit.firstName);
             await contact.validateContactCreated(contactTestData.contactEdit.firstName, contactTestData.contactEdit.lastName, contactTestData.contactEdit.birthdate, contactTestData.contactEdit.email, contactTestData.contactEdit.phone, contactTestData.contactEdit.street, contactTestData.contactEdit.city, contactTestData.contactEdit.stateProvince, contactTestData.contactEdit.postalCode, contactTestData.contactEdit.country);
             
         })
-        test.only('Contact Delete test',async ({page, request}) => {
+        test('Contact Delete test',async ({page, request}) => {
                 const data = {
                     "firstName": "John",
                     "lastName": "Doe",
@@ -61,7 +61,7 @@ test.describe('Contact Tests', () => {
                 accessToken = await authenticateUser(loginData.validUser.username, loginData.validUser.password, {request});
                 await createEntity(data, accessToken, '/contacts',{request});
                 page.reload();
-                await contact.viewContact();
+                await contact.viewContact(data.firstName, data.lastName);
                 const id = await getEntity(accessToken, '/contacts','200', {request});
                 await contact.deleteContact();
                 await validateEntity(accessToken, `/contacts/${id}`,'404', {request});
