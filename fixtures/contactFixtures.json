@@ -1,0 +1,17 @@
+{
+    "contact":{
+        "firstName": "John",
+        "lastName": "Doe",
+        "dateOfBirth": "1990-01-01",
+        "email": "johndoe@gmail.com",
+        "phone": "1234567890",
+        "address": "Address 1",
+        "city": "City1",
+        "state": "State1",
+        "postal": "12345",
+        "country": "Nepal"
+    },
+    "contactEdit":{
+        "firstName" :"Hello"
+    }
+}

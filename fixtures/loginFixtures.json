@@ -1,0 +1,10 @@
+{
+    "validUser": {
+        "username": "kiddjoytv@gmail.com",
+        "password": "1234567"
+    },
+    "invalidUser": {
+        "username": "invaliduser",
+        "password": "wrongpassword"
+    }
+}

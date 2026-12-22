@@ -1,0 +1,101 @@
+Test plan :
+It is a document detailing the. objectives,resource and processes for a specific test for a software or hardware product.
+
+What it should include:(shift left testing):
+-Analysize the product
+-Design test strategy
+-Define test objectives
+-Define the criteria
+-Resource Planning
+-Plan test environment
+-Schedule + Estimation
+-Determine test deliverables
+
+
+//Test Plan Document:
+-Introduction
+-Objectives
+-Scope of testing(Functinal,Regression,Ui,API/Performance ,3rd-party integration)
+-Test Strategy
+-Test Environment
+-Test Data
+-Entry and Exit Criteria{
+    Entry:
+    -Dev Complete
+    -Env Ready
+    -Test Cases approved
+
+    Exit:
+    -Critical cases passed
+    -no critical bugs
+    -Test report shared
+    }
+
+    -Schedule{
+        Activity 
+        start date 
+        end date owner
+}
+
+-Risk and mitigation
+-Approval 
+
+
+//test Case:(Uniques Id should be given. )
+
+-A test case is a set of actions executed to verify a particular features or functionality of your software application.
+-in contains test steps,test data ,precondition ,postconditino developed for specific test scenario to verify any requirement.
+
+
+*Estimation of what?
+-Resource
+-Time
+-Human Skill
+-Cost
+
+*How to estimate?
+-Divide the whole project task into subtasks.
+-Allocate each task to team Member.
+-Effort Estimation For tasks.
+-Validate the estimation.
+
+*Test Monitoring:
+It is a process in which the testing activites and testing efforts are evaluated in ordeer to track current progress of testing actiivty,finding and tracking test metric,estimating the future actions based on the test metrics and providing feedback to the concerned team as well as stakeholders about cureent testing process.
+
+*Risk analysis :
+Risk is the probabilty of occurence of an undesirable event.
+Risk shouldbe indentified and corresponding solutions should be determined before the start of the projects.
+
+
+*Defect Management Process:
+-Discovery Of Defect
+-Defect CAtegorization
+-Fixing of Defect by Developers
+-Verification By Testers
+-Defect Closure
+-Defect Reports
+
+
+*Annotation:
+-test.beforeAll(One time matra run huncha).
+-test.beforeEach(Every test ko agadi run huncha.)
+-test.describe(Summary).
+-test(Description).
+-test.skip(Skipping a particular test)
+-test.fail()
+-test.only(Particular test number test garni)
+-test.slow(SLowing the test)
+-test.afterEach(Every test ko pachi run huncha)
+-test.afterAll(Sabai sakesi at last run huncha)
+
+
+*Assertions contd...
+-Auto-retrying assertions
+-non-retrying assertions
+-Negating matchers
+-Soft assertion
+-Custom expect message
+-Except.configure
+
+Basic xpath syntax
+//tagname[@attribute="attributevalue"]
