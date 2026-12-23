@@ -63,6 +63,7 @@ test.describe('Contact Tests', () => {
                 page.reload();
                 await contact.viewContact(data.firstName, data.lastName);
                 const id = await getEntity(accessToken, '/contacts','200', {request});
+                
                 await contact.deleteContact();
                 await validateEntity(accessToken, `/contacts/${id}`,'404', {request});
 
