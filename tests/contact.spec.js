@@ -24,7 +24,7 @@ test.describe('Contact Tests', () => {
             await deleteEntity(accessToken, `/contacts/${id}`, {request});
             await validateEntity(accessToken, `/contacts/${id}`,'404', {request});
     });
-        test.only('Contact Edit test', async ({page , request}) => {
+        test('Contact Edit test', async ({page , request}) => {
             const data = {
                 "firstName": "John",
                 "lastName": "Doe",
