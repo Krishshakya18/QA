@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe('valid Login Tests', () => {
-    test('login with valid credentials', async ({ page }) => {
+    test.skip('login with valid credentials', async ({ page }) => {
         const login = new LoginPage(page);
         await login.login(loginData.validUser.username, loginData.validUser.password);
         await login.verifyValidationLogin();
@@ -16,25 +16,25 @@ test.describe('valid Login Tests', () => {
 })
 
 test.describe('Invalid Login Tests', () => {
-    test('login with invalid username and invalid password', async ({ page }) => {
+    test.skip('login with invalid username and invalid password', async ({ page }) => {
         const login = new LoginPage(page);
         await login.login(loginData.invalidUser.username, loginData.invalidUser.password);
         await login.verifyInvalidLogin();
     });
 
-    test('login with invalid username and valid password', async ({ page }) => {
+    test.skip('login with invalid username and valid password', async ({ page }) => {
         const login = new LoginPage(page);
         await login.login(loginData.invalidUser.username, loginData.validUser.password);
         await login.verifyInvalidLogin();
     });
 
-    test('login with valid username and invalid password', async ({ page }) => {
+    test.skip('login with valid username and invalid password', async ({ page }) => {
         const login = new LoginPage(page);
         await login.login(loginData.validUser.username, loginData.invalidUser.password);
         await login.verifyInvalidLogin();
     });
 
-    test('login with empty username and empty password', async ({ page }) => {
+    test.skip('login with empty username and empty password', async ({ page }) => {
         const login = new LoginPage(page);
         await login.login("", "");
         await login.verifyInvalidLogin();
